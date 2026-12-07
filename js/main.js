@@ -97,6 +97,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const sakuraBtn = document.getElementById('sakura-btn');
     const heroSakuraBtn = document.getElementById('hero-sakura-btn');
     const sakuraContainer = document.getElementById('sakura-container');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const ambientPetalCount = 2;
+    let lastSakuraBurst = -Infinity;
+    let lastSakuraPointer = null;
+    let sakuraWindFrame = 0;
+    let sakuraWindLastFrame = 0;
+    const sakuraSwishes = [];
+    const sakuraPetalMotion = new Map();
 
     if (sakuraContainer) {
         if (sakuraBtn) {
@@ -109,42 +118,210 @@ document.addEventListener("DOMContentLoaded", () => {
                 createSakuraBurst();
             });
         }
+
+        // Start with a few petals already drifting through the viewport.
+        topUpAmbientPetals();
+
+        setInterval(() => {
+            topUpAmbientPetals();
+        }, 2400);
+
+        // A mouse swish only catches existing petals close to its swept path.
+        window.addEventListener('pointermove', queueSakuraWind, { passive: true });
+        window.addEventListener('pointerout', (event) => {
+            if (!event.relatedTarget) lastSakuraPointer = null;
+        });
+        window.addEventListener('blur', resetSakuraWind);
+        finePointer.addEventListener('change', resetSakuraWind);
+
+        window.addEventListener('pageshow', topUpAmbientPetals);
+        window.addEventListener('focus', topUpAmbientPetals);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                resetSakuraWind();
+            } else {
+                topUpAmbientPetals();
+            }
+        });
+        reducedMotion.addEventListener('change', () => {
+            if (reducedMotion.matches) {
+                resetSakuraWind();
+            } else {
+                topUpAmbientPetals();
+            }
+        });
+    }
+
+    function queueSakuraWind(event) {
+        if (reducedMotion.matches || !finePointer.matches || event.pointerType !== 'mouse' || !sakuraContainer) {
+            return;
+        }
+
+        const now = performance.now();
+        const currentPointer = { x: event.clientX, y: event.clientY, time: now };
+
+        if (!lastSakuraPointer || now - lastSakuraPointer.time > 220) {
+            lastSakuraPointer = currentPointer;
+            return;
+        }
+
+        const previousPointer = lastSakuraPointer;
+        lastSakuraPointer = currentPointer;
+        const dx = currentPointer.x - previousPointer.x;
+        const dy = currentPointer.y - previousPointer.y;
+        const length = Math.hypot(dx, dy);
+        const speed = length / Math.max(1, now - previousPointer.time);
+
+        if (speed < 0.08 || length < 1) return;
+
+        sakuraSwishes.push({ x: previousPointer.x, y: previousPointer.y, dx, dy, length, speed });
+        // Bound pending work even on high-frequency mice. Layout is read once per frame.
+        if (sakuraSwishes.length > 32) sakuraSwishes.shift();
+        if (!sakuraWindFrame) {
+            sakuraWindFrame = requestAnimationFrame(animateSakuraWind);
+        }
+    }
+
+    function animateSakuraWind(timestamp) {
+        const elapsed = sakuraWindLastFrame ? Math.min((timestamp - sakuraWindLastFrame) / 1000, 0.05) : 1 / 60;
+        sakuraWindLastFrame = timestamp;
+        const swishes = sakuraSwishes.splice(0);
+        const catchRadius = 80;
+
+        if (swishes.length) {
+            sakuraContainer.querySelectorAll('.sakura-petal').forEach((petal) => {
+                const bounds = petal.getBoundingClientRect();
+                const x = bounds.left + bounds.width / 2;
+                const y = bounds.top + bounds.height / 2;
+
+                swishes.forEach((swish) => {
+                    // Test the whole segment so a fast sweep cannot skip a petal.
+                    const along = Math.max(0, Math.min(1,
+                        ((x - swish.x) * swish.dx + (y - swish.y) * swish.dy) / (swish.length * swish.length)));
+                    const distance = Math.hypot(x - swish.x - along * swish.dx, y - swish.y - along * swish.dy);
+                    if (distance >= catchRadius) return;
+
+                    let motion = sakuraPetalMotion.get(petal);
+                    if (!motion) {
+                        motion = { x: 0, y: 0, vx: 0, vy: 0 };
+                        sakuraPetalMotion.set(petal, motion);
+                    }
+
+                    const proximity = 1 - distance / catchRadius;
+                    const impulse = Math.min(900, swish.speed * 650) * proximity * proximity
+                        * (1 - Math.exp(-swish.length / 42));
+                    motion.vx += swish.dx / swish.length * impulse;
+                    motion.vy += swish.dy / swish.length * impulse;
+                    const speed = Math.hypot(motion.vx, motion.vy);
+                    if (speed > 900) {
+                        motion.vx *= 900 / speed;
+                        motion.vy *= 900 / speed;
+                    }
+                });
+            });
+        }
+
+        const drag = 3.8;
+        const decay = Math.exp(-drag * elapsed);
+        let moving = false;
+        sakuraPetalMotion.forEach((motion, petal) => {
+            if (!petal.isConnected) {
+                sakuraPetalMotion.delete(petal);
+                return;
+            }
+            if (!motion.vx && !motion.vy) return;
+
+            motion.x += motion.vx * (1 - decay) / drag;
+            motion.y += motion.vy * (1 - decay) / drag;
+            motion.vx *= decay;
+            motion.vy *= decay;
+            // Move the button itself, keeping the visual and its hit target together.
+            // The separate CSS transform keeps the original fall running uninterrupted.
+            petal.style.translate = `${motion.x.toFixed(2)}px ${motion.y.toFixed(2)}px`;
+            if (Math.hypot(motion.vx, motion.vy) < 2) {
+                motion.vx = 0;
+                motion.vy = 0;
+            } else {
+                moving = true;
+            }
+        });
+
+        sakuraWindFrame = moving ? requestAnimationFrame(animateSakuraWind) : 0;
+        if (!moving) sakuraWindLastFrame = 0;
+    }
+
+    function resetSakuraWind() {
+        cancelAnimationFrame(sakuraWindFrame);
+        lastSakuraPointer = null;
+        sakuraWindFrame = 0;
+        sakuraWindLastFrame = 0;
+        sakuraSwishes.length = 0;
+        sakuraPetalMotion.forEach((motion) => {
+            motion.vx = 0;
+            motion.vy = 0;
+        });
+    }
+
+    function topUpAmbientPetals() {
+        if (reducedMotion.matches || !sakuraContainer) {
+            return;
+        }
+
+        const currentAmbientPetals = sakuraContainer.querySelectorAll('.sakura-petal--ambient').length;
+        const petalsToAdd = Math.max(0, ambientPetalCount - currentAmbientPetals);
+
+        for (let i = 0; i < petalsToAdd; i++) {
+            // Ambient petals always enter from the top; only the tap burst fills the sky.
+            createSakuraPetal(true);
+        }
+    }
+
+    function createSakuraPetal(ambient = false, elapsed = 0) {
+        if (reducedMotion.matches || !sakuraContainer || sakuraContainer.childElementCount >= 70) {
+            return;
+        }
+
+        const petal = document.createElement('button');
+        petal.type = 'button';
+        petal.className = `sakura-petal${ambient ? ' sakura-petal--ambient' : ''}`;
+        petal.setAttribute('aria-label', 'Make more sakura petals fall');
+        // The persistent sakura controls provide the keyboard entry points.
+        petal.tabIndex = -1;
+        petal.style.setProperty('--petal-size', `${Math.random() * 8 + 9}px`);
+        petal.style.setProperty('--petal-drift', `${Math.random() * 100 - 50}px`);
+        petal.style.left = `${Math.random() * 88 + 4}%`;
+
+        petal.addEventListener('pointerdown', (event) => {
+            event.preventDefault();
+            createSakuraBurst();
+        });
+        petal.addEventListener('click', () => {
+            createSakuraBurst();
+        });
+
+        const fallDuration = ambient ? Math.random() * 4 + 12 : Math.random() * 3 + 4;
+        petal.style.animationDuration = `${fallDuration}s`;
+        petal.style.animationDelay = `${-elapsed}s`;
+        sakuraContainer.appendChild(petal);
+        setTimeout(() => {
+            sakuraPetalMotion.delete(petal);
+            petal.remove();
+        }, (fallDuration - elapsed) * 1000);
     }
 
     function createSakuraBurst() {
-        const petalCount = 35; // Number of petals to draw per click
+        const now = performance.now();
+        if (reducedMotion.matches || now - lastSakuraBurst < 900) {
+            return;
+        }
+        lastSakuraBurst = now;
 
-        for (let i = 0; i < petalCount; i++) {
-            setTimeout(() => {
-                const petal = document.createElement('div');
-                petal.classList.add('sakura-petal');
-
-                // Randomize petal size
-                const size = Math.random() * 10 + 8; // 8px to 18px
-                petal.style.width = `${size}px`;
-                petal.style.height = `${size}px`;
-
-                // Randomize starting position across the top edge and slightly offsides
-                const startPos = Math.random() * 120 - 10; // -10% to 110%
-                petal.style.left = `${startPos}%`;
-
-                // Randomize animation duration for fall and sway individually
-                const fallDuration = Math.random() * 3 + 4; // 4s to 7s
-                const swayDuration = Math.random() * 2 + 2; // 2s to 4s
-                petal.style.animationDuration = `${fallDuration}s, ${swayDuration}s`;
-
-                // Randomize starting delay to make it smooth
-                const delay = Math.random() * 2;
-                petal.style.animationDelay = `${delay}s, ${delay}s`;
-
-                sakuraContainer.appendChild(petal);
-
-                // Remove petal after it falls
-                setTimeout(() => {
-                    petal.remove();
-                }, (fallDuration + delay) * 1000);
-
-            }, i * 50); // Stagger petal creation slightly
+        for (let i = 0; i < 35; i++) {
+            if (i < 3) {
+                createSakuraPetal();
+            } else {
+                setTimeout(() => createSakuraPetal(), (i - 3) * 50);
+            }
         }
     }
 });

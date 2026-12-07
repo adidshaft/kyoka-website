@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">SignalFit mark</title>
+  <rect width="128" height="128" rx="32" fill="#0b0d12"/>
+  <path d="M20 72h20l10-23 15 45 15-33h28" fill="none" stroke="#eef2ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle cx="102" cy="61" r="5" fill="#80f0cf"/>
+</svg>

@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kyoka Suigetsu | Tech Growth & AI Agents</title>
+    <title>Kyoka Suigetsu | Tech GTM Consulting &amp; Research</title>
     <meta name="description"
         content="Real Time problem solving with AI Agents, Blockchain and common sense. Tech Growth advising for Developer Adoption.">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kyokasuigetsu.xyz/">
-    <meta property="og:title" content="Kyoka Suigetsu | Tech Growth & AI Agents">
+    <meta property="og:title" content="Kyoka Suigetsu | Tech GTM Consulting & Research">
     <meta property="og:description"
         content="Real Time problem solving with AI Agents, Blockchain and common sense. Tech Growth advising for Developer Adoption.">
     <meta property="og:image" content="https://kyokasuigetsu.xyz/images/og-image.png">
@@ -19,7 +19,7 @@
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://kyokasuigetsu.xyz/">
-    <meta property="twitter:title" content="Kyoka Suigetsu | Tech Growth & AI Agents">
+    <meta property="twitter:title" content="Kyoka Suigetsu | Tech GTM Consulting & Research">
     <meta property="twitter:description"
         content="Real Time problem solving with AI Agents, Blockchain and common sense. Tech Growth advising for Developer Adoption.">
     <meta property="twitter:image" content="https://kyokasuigetsu.xyz/images/og-image.png">
@@ -29,7 +29,10 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;400;600;800;900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/kyoka-symbol.png">
+    <link rel="apple-touch-icon" href="images/kyoka-symbol.png">
+    <link rel="stylesheet" href="css/style.css?v=20261207">
+    <noscript><style>.reveal-on-scroll, .reveal-nav { opacity: 1; transform: none; }</style></noscript>
 </head>
 
 <body>
@@ -42,11 +45,16 @@
 
     <nav class="navbar reveal-nav">
         <div class="container nav-container">
-            <button id="sakura-btn" class="logo-btn" aria-label="Sakura Animation">
-                <svg viewBox="0 0 24 24" class="sakura-icon" fill="currentColor">
-                    <path d="M12,2 C10,2 7,8 7,12 C7,16 12,22 12,22 C12,22 17,16 17,12 C17,8 14,2 12,2 Z" />
-                </svg>
-            </button>
+            <div class="nav-brand">
+                <a href="/" class="org-monogram" aria-label="Kyoka Suigetsu home">
+                    <img src="images/kyoka-monogram.png" alt="Kyoka Suigetsu KS monogram">
+                </a>
+                <button id="sakura-btn" class="logo-btn" aria-label="Release sakura leaves">
+                    <svg viewBox="0 0 24 24" class="sakura-icon" fill="currentColor">
+                        <path d="M12,2 C10,2 7,8 7,12 C7,16 12,22 12,22 C12,22 17,16 17,12 C17,8 14,2 12,2 Z" />
+                    </svg>
+                </button>
+            </div>
             <div class="nav-actions" style="display: flex; align-items: center; gap: 1rem;">
                 <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
                     <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -95,27 +103,116 @@
                     </span>
                 </h1>
 
-                <div
-                    style="font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--text-primary); margin-bottom: 3.5rem;">
-                    <span style="color: var(--text-secondary); font-size: 0.7rem;">[ BY ]</span><br>
-                    <a href="https://x.com/adidshaft" target="_blank" rel="noopener noreferrer"
-                        style="color: inherit; text-decoration: none; display: inline-block; margin-top: 0.5rem; transition: opacity 0.3s;"
-                        onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">@ADIDSHAFT</a>
-                </div>
+                <p class="hero-byline">
+                    By Aman Pandey · <a href="https://x.com/adidshaft" target="_blank" rel="noopener noreferrer">@adidshaft</a>
+                </p>
 
                 <p class="hero-subtitle"
                     style="max-width: 800px; margin: 0 auto; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.6; font-weight: 600; color: var(--text-primary);">
                     ↗ WHERE ALGORITHMIC PRECISION MEETS PRACTICAL INTUITION<br>
-                    <span style="color: var(--text-secondary); font-weight: 500;">IN REAL TIME WITH AI AGENTS,
+                    <span style="color: var(--text-secondary); font-weight: 500;">IN REAL TIME WITH AI,
                         BLOCKCHAIN AND COMMON SENSE</span>
+                </p>
+
+                <p class="consulting-scope">
+                    <span>Tech GTM Consulting &amp; Research</span>
+                    <span class="consulting-scope-divider" aria-hidden="true"></span>
+                    <span class="consulting-scope-global">Global · 30+ countries</span>
                 </p>
             </div>
         </section>
 
-        <section class="products-section container reveal-on-scroll">
+        <section class="products-section container reveal-on-scroll" hidden>
             <h2 class="section-title">Products In The Making</h2>
             <div class="products-grid">
-                <a href="https://apps.apple.com/in/app/alter-end-of-swiping/id6759530586" target="_blank" rel="noopener noreferrer"
+                <a href="https://www.npmjs.com/package/mkreel" target="_blank" rel="noopener noreferrer"
+                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="mkreel-card">
+                    <div class="card-content">
+                        <div class="product-icon-wrapper">
+                            <img src="images/mkreel-logo.png" alt="mkreel Logo" class="product-icon"
+                                id="mkreel-icon" style="border-radius: 22%;">
+                        </div>
+                        <h3 class="product-name">mkreel</h3>
+                        <p class="product-desc">Creator-grade CLI for clipping YouTube videos into polished reels.</p>
+                        <div class="product-tags">
+                            <span class="tag">CLI Tool</span>
+                            <span class="tag">Creator Tool</span>
+                            <span class="tag">Reels</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="https://icodex.kyokasuigetsu.xyz" target="_blank" rel="noopener noreferrer"
+                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="icodex-card">
+                    <div class="card-content">
+                        <div class="product-icon-wrapper">
+                            <img src="images/icodex_icon.png" alt="iCodex Icon" class="product-icon"
+                                id="icodex-icon" style="border-radius: 22%;">
+                        </div>
+                        <h3 class="product-name">iCodex</h3>
+                        <p class="product-desc">Control your Codex sessions from your iPhone. Same Mac, same threads.</p>
+                        <div class="product-tags">
+                            <span class="tag">Utilities</span>
+                            <span class="tag">Codex</span>
+                            <span class="tag">AI</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://zookfit.in" target="_blank" rel="noopener noreferrer"
+                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="zook-card">
+                    <div class="card-content">
+                        <div class="product-icon-wrapper">
+                            <img src="images/zook-logo.png" alt="Zook Logo" class="product-icon"
+                                id="zook-icon" style="border-radius: 22%;">
+                        </div>
+                        <h3 class="product-name">Zook</h3>
+                        <p class="product-desc">SaaS operations for fitness businesses, memberships, staff, payments, and member journeys.</p>
+                        <div class="product-tags">
+                            <span class="tag">SAAS</span>
+                            <span class="tag">Fitness</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://github.com/adidshaft/cribble" target="_blank" rel="noopener noreferrer"
+                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="cribble-card">
+                    <div class="card-content">
+                        <div class="product-icon-wrapper">
+                            <img src="images/cribble_icon.png" alt="Cribble Icon" class="product-icon"
+                                id="cribble-icon" style="border-radius: 22%;">
+                        </div>
+                        <h3 class="product-name">Cribble</h3>
+                        <p class="product-desc">A private local-first workspace for legal notes, research, and Gemma 4-assisted productivity.</p>
+                        <div class="product-tags">
+                            <span class="tag">Legal</span>
+                            <span class="tag">Productivity</span>
+                            <span class="tag">Gemma 4</span>
+                            <span class="tag">Local</span>
+                            <span class="tag">Private</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://github.com/adidshaft/ross-gemma4" target="_blank" rel="noopener noreferrer"
+                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="ross-card">
+                    <div class="card-content">
+                        <div class="product-icon-wrapper">
+                            <img src="images/ross_logo.png" alt="Ross Logo" class="product-icon"
+                                id="ross-icon" style="border-radius: 22%;">
+                        </div>
+                        <h3 class="product-name">Ross</h3>
+                        <p class="product-desc">Private legal workbench for matter review, local source-grounded Ask, and Gemma 4-assisted drafting.</p>
+                        <div class="product-tags">
+                            <span class="tag">Legal</span>
+                            <span class="tag">Productivity</span>
+                            <span class="tag">Gemma 4</span>
+                            <span class="tag">Local</span>
+                            <span class="tag">Private</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://alter-matchmaking-landing.vercel.app" target="_blank" rel="noopener noreferrer"
                     style="text-decoration: none; color: inherit; display: block;" class="product-card" id="alter-card">
                     <div class="card-content">
                         <div class="product-icon-wrapper">
@@ -123,12 +220,66 @@
                                 id="alter-icon"
                                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23333\'/%3E%3Ctext x=\'50\' y=\'50\' font-family=\'Arial\' font-size=\'14\' fill=\'white\' text-anchor=\'middle\' dy=\'.3em\'%3EAlter App%3C/text%3E%3C/svg%3E';">
                         </div>
-                        <h3 class="product-name">ALTER</h3>
-                        <p class="product-desc">Alter: End of Swiping. AI Agents for dating.</p>
+                        <h3 class="product-name">Alter</h3>
+                        <p class="product-desc">The AI Agents that find your match.</p>
                         <div class="product-tags">
                             <span class="tag">AI Agent</span>
                             <span class="tag">Dating</span>
                             <span class="tag">Human Compatibility</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://solanasuper.kyokasuigetsu.xyz" target="_blank" rel="noopener noreferrer"
+                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="solanasuper-card">
+                    <div class="card-content">
+                        <div class="product-icon-wrapper">
+                            <img src="images/solanasuper_icon.svg" alt="SolanaSuper Icon" class="product-icon"
+                                id="solanasuper-icon">
+                        </div>
+                        <h3 class="product-name">SolanaSuper</h3>
+                        <p class="product-desc">The decentralized super app for Solana. DeFi, offline mesh transactions, and sovereign data — in one.</p>
+                        <div class="product-tags">
+                            <span class="tag">Solana</span>
+                            <span class="tag">DeFi</span>
+                            <span class="tag">Offline Mesh</span>
+                            <span class="tag">Offline Payment</span>
+                            <span class="tag">Open Source</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://github.com/adidshaft/starkveil" target="_blank" rel="noopener noreferrer"
+                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="starkveil-card">
+                    <div class="card-content">
+                        <div class="product-icon-wrapper">
+                            <img src="images/starkveil_icon.png" alt="StarkVeil Icon" class="product-icon"
+                                id="starkveil-icon" style="border-radius: 22%;">
+                        </div>
+                        <h3 class="product-name">StarkVeil</h3>
+                        <p class="product-desc">Native iOS Shielded Pool for Starknet. Total financial privacy with Zero-Knowledge STARK proofs generated directly on A-series silicon.</p>
+                        <div class="product-tags">
+                            <span class="tag">STARKs</span>
+                            <span class="tag">Native Shielded Privacy</span>
+                            <span class="tag">Wallet</span>
+                            <span class="tag">Crypto</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://rdr.kyokasuigetsu.xyz" target="_blank" rel="noopener noreferrer"
+                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="rdr-card">
+                    <div class="card-content">
+                        <div class="product-icon-wrapper">
+                            <img src="images/rdr.jpg" alt="RDR Logo" class="product-icon"
+                                id="rdr-icon" style="border-radius: 22%;">
+                        </div>
+                        <h3 class="product-name">RDR: Agentic Era</h3>
+                        <p class="product-desc">The autonomous western arena powered by AI Agents.</p>
+                        <div class="product-tags">
+                            <span class="tag">AI Agents</span>
+                            <span class="tag">x402</span>
+                            <span class="tag">Gaming</span>
                         </div>
                     </div>
                 </a>
@@ -150,166 +301,115 @@
                     </div>
                 </a>
 
-                <a href="https://atria.kyokasuigetsu.xyz" target="_blank" rel="noopener noreferrer"
-                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="atria-card">
-                    <div class="card-content">
-                        <div class="product-icon-wrapper">
-                            <img src="images/atria_icon.png" alt="Atria Icon" class="product-icon"
-                                id="atria-icon" style="border-radius: 22%;">
-                        </div>
-                        <h3 class="product-name">Atria</h3>
-                        <p class="product-desc">Private, local-first strap intelligence for recovery, sleep, strain, workouts, and trends on iPhone.</p>
-                        <div class="product-tags">
-                            <span class="tag">Health &amp; Fitness</span>
-                            <span class="tag">Local First</span>
-                            <span class="tag">iPhone</span>
-                            <span class="tag">Bluetooth</span>
-                        </div>
+            </div>
+        </section>
+
+        <section class="ecosystem-section container reveal-on-scroll" aria-label="Selected networks and stealth products">
+            <div class="ecosystem-grid" role="list">
+                <article class="ecosystem-item ecosystem-item--polygon" id="polygon-labs" role="listitem">
+                    <div class="ecosystem-logo ecosystem-logo--wordmark">
+                        <img src="images/polygon-labs-logo.svg" alt="Polygon logo">
                     </div>
+                    <h3>Polygon Labs</h3>
+                    <div class="polygon-reach">
+                        <img class="polygon-map" src="images/polygon-markets.svg?v=2" width="900" height="416"
+                            alt="" loading="lazy">
+                        <h4>Growing Polygon’s developer network</h4>
+                        <p>I led the team that built Polygon’s advocate and city chapter programs. Within a year, we had 200+ advocates and chapters in 105 cities across 30+ countries. In several markets, our chapters were Polygon’s first local presence.</p>
+                        <a class="polygon-map-link" id="explore-polygon-markets" href="polygon-markets.html">Explore the markets <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="ecosystem-item" role="listitem">
+                    <div class="ecosystem-logo ecosystem-logo--wordmark ecosystem-logo--fuel">
+                        <img src="images/fuel-network-logo.svg" alt="Fuel logo">
+                    </div>
+                    <h3>Fuel Network</h3>
+                </article>
+
+                <article class="ecosystem-item" role="listitem">
+                    <div class="ecosystem-logo ecosystem-logo--mark">
+                        <img src="images/privacy-infra-mark.png" alt="Abstract mark for Privacy Infra">
+                    </div>
+                    <h3>Privacy Infra</h3>
+                    <p class="ecosystem-status">Stealth</p>
+                </article>
+
+                <article class="ecosystem-item" role="listitem">
+                    <div class="ecosystem-logo ecosystem-logo--mark">
+                        <img src="images/privacy-payments-mark.png" alt="Abstract mark for Privacy Payments">
+                    </div>
+                    <h3>Privacy Payments</h3>
+                    <p class="ecosystem-status">Stealth</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="builds-section container reveal-on-scroll" aria-labelledby="builds-title">
+            <div class="builds-heading">
+                <h2 id="builds-title">Builds</h2>
+            </div>
+
+            <div class="builds-grid">
+                <a class="build-card" href="https://grokgadgets.org/" target="_blank" rel="noopener noreferrer"
+                    aria-label="Explore Grok Gadgets">
+                    <div class="build-logo-wrap">
+                        <img src="images/grok-gadgets-logo.png" alt="Grok Gadgets logo" class="build-logo">
+                    </div>
+                    <div class="build-card-copy">
+                        <h3>Grok Gadgets</h3>
+                        <p>Tools for real-world Grok gadget builds.</p>
+                    </div>
+                    <span class="build-link">grokgadgets.org <span aria-hidden="true">↗</span></span>
                 </a>
 
-                <a href="https://github.com/adidshaft/cribble" target="_blank" rel="noopener noreferrer"
-                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="cribble-card">
-                    <div class="card-content">
-                        <div class="product-icon-wrapper">
-                            <img src="images/cribble_icon.png" alt="Cribble Icon" class="product-icon"
-                                id="cribble-icon" style="border-radius: 22%;">
-                        </div>
-                        <h3 class="product-name">Cribble</h3>
-                        <p class="product-desc">Local intelligence for calm reading, connected notes, and private AI-assisted workflows.</p>
-                        <div class="product-tags">
-                            <span class="tag">Knowledge Tools</span>
-                            <span class="tag">Local First</span>
-                            <span class="tag">macOS</span>
-                            <span class="tag">Open Source</span>
-                        </div>
+                <a class="build-card" href="https://github.com/adidshaft/atria" target="_blank" rel="noopener noreferrer"
+                    aria-label="View the Atria repository on GitHub">
+                    <div class="build-logo-wrap">
+                        <img src="images/atria-icon.png" alt="Atria logo" class="build-logo">
                     </div>
+                    <div class="build-card-copy">
+                        <h3>Atria</h3>
+                        <p>Private, local-first recovery intelligence for iPhone.</p>
+                    </div>
+                    <span class="build-link">github.com/adidshaft/atria <span aria-hidden="true">↗</span></span>
                 </a>
 
-                <a href="https://apps.apple.com/in/app/fizz-your-daily-braingasm/id6765945846" target="_blank" rel="noopener noreferrer"
-                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="fizz-card">
-                    <div class="card-content">
-                        <div class="product-icon-wrapper">
-                            <img src="images/fizz_icon.png" alt="Fizz Icon" class="product-icon"
-                                id="fizz-icon" style="border-radius: 22%;">
-                        </div>
-                        <h3 class="product-name">Fizz</h3>
-                        <p class="product-desc">Adaptive AI braingasm for your daily mental spark.</p>
-                        <div class="product-tags">
-                            <span class="tag">Adaptive AI</span>
-                            <span class="tag">Consumer App</span>
-                            <span class="tag">iOS</span>
-                        </div>
+                <a class="build-card" href="https://apps.apple.com/in/app/alter-end-of-swiping/id6759530586" target="_blank"
+                    rel="noopener noreferrer" aria-label="View Alter on the App Store">
+                    <div class="build-logo-wrap">
+                        <img src="images/alter_app_icon.png" alt="Alter logo" class="build-logo">
                     </div>
+                    <div class="build-card-copy">
+                        <h3>Alter</h3>
+                        <p>AI matchmaking for meaningful compatibility.</p>
+                    </div>
+                    <span class="build-link">App Store <span aria-hidden="true">↗</span></span>
                 </a>
 
-                <a href="https://icodex.kyokasuigetsu.xyz" target="_blank" rel="noopener noreferrer"
-                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="icodex-card">
-                    <div class="card-content">
-                        <div class="product-icon-wrapper">
-                            <img src="images/icodex_icon.png" alt="iCodex Icon" class="product-icon"
-                                id="icodex-icon" style="border-radius: 22%;">
-                        </div>
-                        <h3 class="product-name">iCodex</h3>
-                        <p class="product-desc">Control your Codex sessions from your iPhone. Same Mac, same threads.</p>
-                        <div class="product-tags">
-                            <span class="tag">AI</span>
-                            <span class="tag">Codex</span>
-                            <span class="tag">Utilities</span>
-                        </div>
+                <a class="build-card" href="https://bms.kyokasuigetsu.xyz/" target="_blank" rel="noopener noreferrer"
+                    aria-label="Explore BMS benchmarks">
+                    <div class="build-logo-wrap">
+                        <img src="images/bms-logo.svg" alt="BMS logo" class="build-logo">
                     </div>
+                    <div class="build-card-copy">
+                        <h3>BMS</h3>
+                        <p>Independent, reproducible benchmarks for frontier coding agents.</p>
+                    </div>
+                    <span class="build-link">bms.kyokasuigetsu.xyz <span aria-hidden="true">↗</span></span>
                 </a>
 
-                <a href="https://www.npmjs.com/package/mkreel" target="_blank" rel="noopener noreferrer"
-                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="mkreel-card">
-                    <div class="card-content">
-                        <div class="product-icon-wrapper">
-                            <img src="images/mkreel-logo.png" alt="mkreel Logo" class="product-icon"
-                                id="mkreel-icon" style="border-radius: 22%;">
-                        </div>
-                        <h3 class="product-name">mkreel</h3>
-                        <p class="product-desc">Creator-grade CLI for clipping YouTube videos into polished reels.</p>
-                        <div class="product-tags">
-                            <span class="tag">CLI Tool</span>
-                            <span class="tag">Creator Tool</span>
-                            <span class="tag">Reels</span>
-                        </div>
+                <a class="build-card" href="https://github.com/adidshaft/signalfit-slm" target="_blank"
+                    rel="noopener noreferrer" aria-label="View SignalFit on GitHub">
+                    <div class="build-logo-wrap">
+                        <img src="images/signalfit-mark.svg" alt="SignalFit logo" class="build-logo">
                     </div>
-                </a>
-
-                <a href="https://rdr.kyokasuigetsu.xyz" target="_blank" rel="noopener noreferrer"
-                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="rdr-card">
-                    <div class="card-content">
-                        <div class="product-icon-wrapper">
-                            <img src="images/rdr.jpg" alt="RDR Logo" class="product-icon"
-                                id="rdr-icon" style="border-radius: 22%;">
-                        </div>
-                        <h3 class="product-name">RDR: Agentic Era</h3>
-                        <p class="product-desc">The autonomous western arena powered by AI Agents.</p>
-                        <div class="product-tags">
-                            <span class="tag">AI Agents</span>
-                            <span class="tag">Gaming</span>
-                            <span class="tag">x402</span>
-                        </div>
+                    <div class="build-card-copy">
+                        <h3>SignalFit</h3>
+                        <p>Grounded wearable-data fitness coaching model with safety checks.</p>
                     </div>
+                    <span class="build-link">github.com/adidshaft/signalfit-slm <span aria-hidden="true">↗</span></span>
                 </a>
-
-                <a href="https://github.com/adidshaft/ross-gemma4" target="_blank" rel="noopener noreferrer"
-                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="ross-card">
-                    <div class="card-content">
-                        <div class="product-icon-wrapper">
-                            <img src="images/ross_logo.svg" alt="ROSS Logo" class="product-icon"
-                                id="ross-icon" style="border-radius: 22%;">
-                        </div>
-                        <h3 class="product-name">ROSS</h3>
-                        <p class="product-desc">Private legal workbench for lawyers using Gemma 4 with MTP, MLX, and CoreAI.</p>
-                        <div class="product-tags">
-                            <span class="tag">CoreAI</span>
-                            <span class="tag">Gemma 4</span>
-                            <span class="tag">Legal AI</span>
-                            <span class="tag">MLX</span>
-                            <span class="tag">Private AI</span>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="https://solanasuper.kyokasuigetsu.xyz" target="_blank" rel="noopener noreferrer"
-                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="solanasuper-card">
-                    <div class="card-content">
-                        <div class="product-icon-wrapper">
-                            <img src="images/solanasuper_icon.svg" alt="SolanaSuper Icon" class="product-icon"
-                                id="solanasuper-icon">
-                        </div>
-                        <h3 class="product-name">SolanaSuper</h3>
-                        <p class="product-desc">The decentralized super app for Solana. DeFi, offline mesh transactions, and sovereign data — in one.</p>
-                        <div class="product-tags">
-                            <span class="tag">DeFi</span>
-                            <span class="tag">Offline Mesh</span>
-                            <span class="tag">Offline Payment</span>
-                            <span class="tag">Open Source</span>
-                            <span class="tag">Solana</span>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="https://github.com/adidshaft/starkveil" target="_blank" rel="noopener noreferrer"
-                    style="text-decoration: none; color: inherit; display: block;" class="product-card" id="starkveil-card">
-                    <div class="card-content">
-                        <div class="product-icon-wrapper">
-                            <img src="images/starkveil_icon.png" alt="StarkVeil Icon" class="product-icon"
-                                id="starkveil-icon" style="border-radius: 22%;">
-                        </div>
-                        <h3 class="product-name">StarkVeil</h3>
-                        <p class="product-desc">Native iOS Shielded Pool for Starknet. Total financial privacy with Zero-Knowledge STARK proofs generated directly on A-series silicon.</p>
-                        <div class="product-tags">
-                            <span class="tag">Crypto</span>
-                            <span class="tag">Native Shielded Privacy</span>
-                            <span class="tag">STARKs</span>
-                            <span class="tag">Wallet</span>
-                        </div>
-                    </div>
-                </a>
-
             </div>
         </section>
     </main>
@@ -317,19 +417,22 @@
     <footer class="footer container reveal-on-scroll">
         <div class="footer-content"
             style="flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; text-align: center;">
-            <div class="footer-brand" style="font-size: 1.5rem; letter-spacing: -0.04em;">Kyoka Suigetsu</div>
+            <div class="footer-brand-lockup">
+                <img class="footer-symbol" src="images/kyoka-symbol.png" alt="" aria-hidden="true">
+                <div class="footer-brand" style="font-size: 1.5rem; letter-spacing: -0.04em;">Kyoka Suigetsu</div>
+            </div>
             <div
                 style="font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 0.5rem;">
-                <a href="https://x.com/adidshaft" target="_blank" rel="noopener noreferrer"
+                <a href="https://x.com/KyokaSuigetsuCo" target="_blank" rel="noopener noreferrer"
                     style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;"
                     onmouseover="this.style.color='var(--text-primary)'"
-                    onmouseout="this.style.color='var(--text-secondary)'">↗ CONNECT ON X</a>
+                    onmouseout="this.style.color='var(--text-secondary)'">↗ @KYOKASUIGETSUCO ON X</a>
             </div>
         </div>
     </footer>
 
     <div id="sakura-container"></div>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261009b"></script>
 </body>
 
 </html>
