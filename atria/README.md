@@ -1,6 +1,6 @@
 # Atria website
 
-Static product, support and privacy site for `atria.kyokasuigetsu.xyz`.
+Static product, support and privacy site for `atria.zookfit.in`.
 
 The site is deployed as its own Vercel project so updates cannot change the Kyoka Suigetsu portfolio at the apex domain.
 

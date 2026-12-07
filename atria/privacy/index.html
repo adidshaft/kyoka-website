@@ -6,7 +6,7 @@
   <title>Atria Privacy Policy</title>
   <meta name="description" content="How the local-first Atria iPhone app handles strap, health, fitness and journal data.">
   <meta name="theme-color" content="#05090c">
-  <link rel="canonical" href="https://atria.kyokasuigetsu.xyz/privacy/">
+  <link rel="canonical" href="https://atria.zookfit.in/privacy/">
   <link rel="icon" href="/assets/atria-icon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,8 @@
     <header class="legal-hero reveal">
       <p class="eyebrow"><span class="status-dot"></span>Privacy policy</p>
       <h1>Your health data stays yours.</h1>
-      <p class="lede">Atria is designed to work locally on your iPhone. It does not require an Atria account or send your strap and health data to an Atria backend.</p>
-      <p class="legal-meta">Effective August 14, 2026 · Atria 1.0</p>
+      <p class="lede">Atria is designed to work locally on your iPhone. It does not require an Atria account or a cloud login, and this release does not upload your health data.</p>
+      <p class="legal-meta">Effective September 28, 2026 · Atria 1.0</p>
     </header>
 
     <div class="legal-layout">
@@ -36,6 +36,7 @@
         <a href="#summary">Summary</a>
         <a href="#data">Data on your device</a>
         <a href="#collection">Collection and sharing</a>
+        <a href="#research">Anonymous research</a>
         <a href="#permissions">Apple permissions</a>
         <a href="#control">Your control</a>
         <a href="#contact">Contact</a>
@@ -44,8 +45,8 @@
       <article class="legal-content reveal">
         <section class="legal-section" id="summary">
           <h2>Summary</h2>
-          <p class="notice"><strong>Atria does not collect, sell or share your personal health and fitness data.</strong> The app has no Atria account, cloud database, advertising SDK or third-party analytics tracker.</p>
-          <p>This policy describes the information Atria processes locally, the iOS permissions it may request and the actions that can move data outside the app at your direction.</p>
+          <p class="notice"><strong>Atria does not collect, sell or upload your personal health and fitness data in this release.</strong> The app has no Atria account, cloud database, advertising SDK or third-party analytics tracker. Data leaves the app only when you explicitly use an iOS share or export action.</p>
+          <p>This policy describes the information Atria processes locally, the iOS permissions it may request, the optional research bundle, and the other actions that can move data outside the app at your direction.</p>
         </section>
 
         <section class="legal-section" id="data">
@@ -63,24 +64,40 @@
         </section>
 
         <section class="legal-section" id="collection">
-          <h2>No developer collection, advertising or tracking</h2>
-          <p>Atria does not operate a backend service for the app. It does not upload your profile, strap readings, metrics, journal entries or diagnostics to the developer. It does not sell data, build advertising profiles, use cross-app tracking or include advertising.</p>
+          <h2>No account, advertising or tracking</h2>
+          <p>Atria does not require an account and does not operate a user-facing backend for your history. It does not sell data, build advertising profiles, use cross-app tracking or include advertising. It does not upload your profile, strap readings, metrics, journal entries or diagnostics to the developer.</p>
           <p>The App Store and iOS may process purchase, installation and system diagnostic information under Apple's own policies. Atria does not receive your payment-card details.</p>
         </section>
 
+        <section class="legal-section" id="research">
+          <h2>Optional research bundle preparation</h2>
+          <p>In Settings you can choose <strong>Share anonymously with developers</strong>. This does not enable an upload service. In the current release it only permits Atria to prepare a local, inspectable research bundle on your iPhone; every Atria feature works without it.</p>
+          <p>The Agree control stays locked until you open the in-app inspector and review a real bundle. That preview shows its compressed size, digest, and a sample of the allowlisted fields.</p>
+          <h3>What the local bundle can contain</h3>
+          <p>The bundle is built from an explicit allowlist. It may include heart-rate and heart-rate-variability series, sleep summaries, user-confirmed activity type, timestamp-shifted motion features, daily scores, journal answers stored as structured values, and coarse bands for age, weight, height and sex.</p>
+          <h3>What the bundle excludes</h3>
+          <p>The bundle excludes your name, email, device or strap names, exact birth date, exact weight or height, location, timezone, and free-text you type. Absolute calendar dates are replaced with seconds and day indexes relative to the first day in the bundle. It uses a random pseudonym not connected to your Apple ID or device identifier.</p>
+          <h3>How it can leave your phone</h3>
+          <p>This release has no Atria upload transport or developer endpoint. A consented local bundle can be prepared at most once per day at the time you select, but remains in Atria's local outbox. It leaves the phone only if you explicitly choose a recipient through the iOS share sheet. That recipient's privacy policy then applies. Turning sharing off clears the local outbox and destroys the pseudonym used for later bundles.</p>
+        </section>
+
         <section class="legal-section" id="permissions">
-          <h2>Bluetooth, Health and system permissions</h2>
+          <h2>Apple permissions and third-party services</h2>
           <h3>Bluetooth</h3>
-          <p>Atria uses Bluetooth to discover and communicate directly with a compatible strap nearby. Bluetooth data is processed locally.</p>
-          <h3>Health</h3>
-          <p>If you enable supported Apple Health features, iOS presents a system permission sheet. Atria accesses only the categories you approve and uses them only for the feature described in the app. You can change this access at any time in iOS Settings or the Health app. Atria does not send Apple Health data to the developer.</p>
+          <p>Atria uses Bluetooth to discover and communicate directly with a compatible strap nearby. This can include the strap's Bluetooth identifier, connection state, battery state, and sensor data. Atria processes it locally.</p>
+          <h3>Apple Health</h3>
+          <p>If you enable supported Apple Health features, iOS presents a system permission sheet. Atria reads or writes only the health categories you approve and uses them only for the feature described in the app. You can change this access at any time in iOS Settings or the Health app. Atria does not send Apple Health data to the developer.</p>
+          <h3>Location, motion, camera and photos</h3>
+          <p>For an outdoor workout you start, Atria may request precise location to record its route, distance and pace. It may use Motion &amp; Fitness data to classify movement and provide activity context. If you choose to create or share a visual card, it may request camera or photo-library access for the image you select. These inputs are processed on your device and are not uploaded to Atria.</p>
+          <h3>Maps</h3>
+          <p>When you view a route on a map, Atria uses Apple MapKit. Map tiles and related requests are provided by Apple and handled under Apple's privacy policy.</p>
           <h3>Notifications and background activity</h3>
-          <p>If enabled, iOS may allow Atria to deliver local reminders or continue permitted Bluetooth work. These permissions do not create an Atria cloud account.</p>
+          <p>If enabled, iOS may allow Atria to deliver local reminders or continue permitted Bluetooth work in the background. These permissions do not create an Atria cloud account.</p>
         </section>
 
         <section class="legal-section" id="control">
           <h2>Exports, deletion and your control</h2>
-          <p>Data can leave Atria only when you take an action that uses another app or service—for example, exporting a backup, sharing a file, writing an authorized item to Apple Health or including information in a support message. Once shared, that destination's privacy policy applies.</p>
+          <p>Data can leave Atria when you take an action that uses another app or service—for example, exporting a backup, sharing a file, writing an authorized item to Apple Health, including information in a support message, or selecting a recipient for an anonymized research bundle. Once shared, that destination's privacy policy applies.</p>
           <p>You can remove Atria's local data using controls available in the app or by deleting the app from your iPhone. Deleting the app does not remove copies you previously exported or information managed independently by Apple.</p>
         </section>
 
@@ -92,12 +109,12 @@
 
         <section class="legal-section" id="changes">
           <h2>Changes to this policy</h2>
-          <p>If Atria's data practices change, this policy and its effective date will be updated. A material change that introduces developer collection would also be reflected in the App Store privacy disclosure before that version is released.</p>
+          <p>If Atria's data practices change, this policy and its effective date will be updated. Any future release that adds an Atria upload service will describe the recipient, purpose, retention and deletion process here before that transport is enabled.</p>
         </section>
 
         <section class="legal-section" id="contact">
           <h2>Contact</h2>
-          <p>For privacy questions or support, contact <a href="https://x.com/adidshaft" target="_blank" rel="noopener noreferrer">@adidshaft on X</a> or visit <a href="/support/">Atria Support</a>.</p>
+          <p>For privacy questions or support, contact <a href="https://x.com/adidshaft" target="_blank" rel="noopener noreferrer">@adidshaft on X</a>, use the public <a href="https://github.com/adidshaft/atria/issues" target="_blank" rel="noopener noreferrer">Atria issue tracker</a>, or visit <a href="/support/">Atria Support</a>.</p>
         </section>
       </article>
     </div>
